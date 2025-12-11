@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* 主内容区域 */
+.main {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* 控制面板 */
+.control-panel {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 预览面板 */
+.preview-panel {
+    flex: 1;
+    min-width: 350px;
+}
+
+/* 通用区域样式 */
+.upload-section, .settings-section, .content-section, .actions-section, .preview-panel {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.upload-section h2, .settings-section h2, .content-section h2, .preview-panel h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* 图片上传模块 */
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.upload-btn {
+    background-color: #1890ff;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.upload-btn:hover {
+    background-color: #40a9ff;
+}
+
+.file-name {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 字幕设置模块 */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.setting-item label {
+    font-size: 14px;
+    color: #666;
+}
+
+.setting-item input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.setting-item input[type="number"]:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.unit {
+    font-size: 14px;
+    color: #999;
+    margin-left: 5px;
+}
+
+/* 颜色选择器 */
+.color-input-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.color-input-container input[type="color"] {
+    width: 40px;
+    height: 32px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.color-input-container input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: monospace;
+}
+
+/* 下拉选择框 */
+.setting-item select {
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.setting-item select:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 字幕内容模块 */
+#captionContent {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+#captionContent:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 操作按钮模块 */
+.actions-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.generate-btn, .save-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+.generate-btn {
+    background-color: #1890ff;
+    color: white;
+}
+
+.generate-btn:hover:not(:disabled) {
+    background-color: #40a9ff;
+}
+
+.save-btn {
+    background-color: #d9d9d9;
+    color: #666;
+}
+
+.save-btn:hover:not(:disabled) {
+    background-color: #c0c0c0;
+    color: #333;
+}
+
+.generate-btn:disabled, .save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 预览区域 */
+.preview-container {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    border: 2px dashed #d9d9d9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#previewCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    display: none;
+}
+
+/* 占位符样式 */
+.placeholder {
+    text-align: center;
+    color: #999;
+}
+
+.placeholder img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.placeholder p {
+    font-size: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main {
+        flex-direction: column;
+    }
+    
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions-section {
+        flex-direction: column;
+    }
+    
+    .generate-btn, .save-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 24px;
+    }
+    
+    .upload-section, .settings-section, .content-section, .actions-section, .preview-panel {
+        padding: 15px;
+    }
+}

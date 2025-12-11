@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器 @老常AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>图片字幕生成器 @老常AI</h1>
+        </header>
+        
+        <main class="main">
+            <div class="control-panel">
+                <!-- 图片上传模块 -->
+                <section class="upload-section">
+                    <h2>上传图片</h2>
+                    <div class="upload-container">
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <button id="uploadBtn" class="upload-btn">+ 选择图片</button>
+                        <div id="fileName" class="file-name">未选择文件</div>
+                    </div>
+                </section>
+                
+                <!-- 字幕设置模块 -->
+                <section class="settings-section">
+                    <h2>字幕设置</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="captionHeight">字幕高度</label>
+                            <input type="number" id="captionHeight" value="40" min="10" max="200">
+                            <span class="unit">px</span>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="fontSize">字体大小</label>
+                            <input type="number" id="fontSize" value="20" min="8" max="100">
+                            <span class="unit">px</span>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="fontColor">字体颜色</label>
+                            <div class="color-input-container">
+                                <input type="color" id="fontColor" value="#000000">
+                                <input type="text" id="fontColorText" value="#000000" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="outlineColor">轮廓颜色</label>
+                            <div class="color-input-container">
+                                <input type="color" id="outlineColor" value="#000000">
+                                <input type="text" id="outlineColorText" value="#000000" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="fontFamily">字体样式</label>
+                            <select id="fontFamily">
+                                <option value="sans-serif">系统默认</option>
+                                <option value="SimSun">宋体</option>
+                                <option value="SimHei">黑体</option>
+                                <option value="Microsoft YaHei">微软雅黑</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="fontWeight">字体粗细</label>
+                            <select id="fontWeight">
+                                <option value="normal">正常</option>
+                                <option value="bold">粗体</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 字幕内容模块 -->
+                <section class="content-section">
+                    <h2>字幕内容</h2>
+                    <textarea id="captionContent" placeholder="请输入字幕内容，每行将作为一个独立字幕" rows="6"></textarea>
+                </section>
+                
+                <!-- 操作按钮模块 -->
+                <section class="actions-section">
+                    <button id="generateBtn" class="generate-btn" disabled>生成字幕图片</button>
+                    <button id="saveBtn" class="save-btn" disabled>保存图片</button>
+                </section>
+            </div>
+            
+            <!-- 预览模块 -->
+            <div class="preview-panel">
+                <h2>预览</h2>
+                <div class="preview-container">
+                    <canvas id="previewCanvas"></canvas>
+                    <div id="placeholder" class="placeholder">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23e0e0e0'/%3E%3Cpath d='M50 25v50M25 50h50M50 25l25 25-25 25' stroke='%239e9e9e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt="图片图标">
+                        <p>请先上传图片并生成字幕</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
